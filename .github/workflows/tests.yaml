@@ -17,6 +17,4 @@ jobs:
           distribution: 'adopt'
 
       - name: Run tests
-        env:
-          JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
         run: mvn test
