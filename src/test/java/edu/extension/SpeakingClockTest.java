@@ -31,12 +31,12 @@ class SpeakingClockTest {
         TimeFormatter timeFormatter = mock(TimeFormatter.class);
         LocalDateTime stubDateTime = LocalDateTime.of(2026, 12, 1, 1, 1, 1);
         when(dateTimeProvider.now()).thenReturn(stubDateTime);
-        when(timeFormatter.format(stubDateTime)).thenReturn("01:01 on Dec 1, 2026");
+        when(timeFormatter.format(stubDateTime)).thenReturn("1 Dec 2026, 01:01");
 
         SpeakingClock speakingClock = new SpeakingClock(dateTimeProvider, timeFormatter);
 
         String actualMessage = speakingClock.call();
 
-        assertEquals("The time sponsored by Accuracy is: 01:01 on Dec 1, 2026", actualMessage);
+        assertEquals("The time sponsored by Accuracy is: 1 Dec 2026, 01:01", actualMessage);
     }
 }
